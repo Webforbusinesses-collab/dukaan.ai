@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "ShopProfile": {
+      "title": "ShopProfile",
+      "description": "Authenticated shop owner profile and preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "shopName": { "type": "string", "description": "Display name of the retail shop" },
+        "ownerName": { "type": "string", "description": "Name of the shop owner" },
+        "businessType": {
+          "type": "string",
+          "enum": ["Kirana Store", "Grocery Shop", "Medical Store", "Clothing Store", "Stationery Shop", "General Store", "Small Retail"]
+        },
+        "phone": { "type": "string", "description": "Optional contact phone number" },
+        "city": { "type": "string", "description": "Optional shop city/locality" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "te", "hi", "mix"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "shopName", "ownerName", "businessType", "preferredLanguage", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item owned by a shop",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "imageKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "unit", "purchasePrice", "sellingPrice", "stockQty", "lowStockThreshold", "createdAt", "updatedAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Recorded retail sale transaction",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "grossProfit": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI", "CREDIT"] },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "source": { "type": "string", "enum": ["VOICE", "MANUAL"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productName", "quantity", "unit", "purchasePrice", "sellingPrice", "totalAmount", "grossProfit", "paymentMode", "source", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Recorded shop expense",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["Product Purchases", "Shop Rent", "Employee Salaries", "Electricity", "Transportation", "Maintenance", "Other Expenses"]
+        },
+        "amount": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI"] },
+        "source": { "type": "string", "enum": ["VOICE", "MANUAL"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "amount", "paymentMode", "source", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Shop customer profile and udhaar balance",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "totalPurchases": { "type": "number" },
+        "outstandingBalance": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "totalPurchases", "outstandingBalance", "createdAt", "updatedAt"]
+    },
+    "CreditPayment": {
+      "title": "CreditPayment",
+      "description": "Recorded udhaar repayment from a customer",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI"] },
+        "source": { "type": "string", "enum": ["VOICE", "MANUAL"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerId", "customerName", "amount", "paymentMode", "source", "createdAt", "updatedAt"]
+    },
+    "BusinessAlert": {
+      "title": "BusinessAlert",
+      "description": "Business Detective diagnostic alert",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["LOW_STOCK", "MARGIN_DROP", "EXPENSE_SPIKE", "DEAD_STOCK", "BELOW_COST"] },
+        "severity": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "title": { "type": "string" },
+        "detail": { "type": "string" },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "severity", "title", "detail", "resolved", "createdAt", "updatedAt"]
+    },
+    "DailyClosing": {
+      "title": "DailyClosing",
+      "description": "End-of-day cash reconciliation report",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "totalSales": { "type": "number" },
+        "grossProfit": { "type": "number" },
+        "totalExpenses": { "type": "number" },
+        "cashReceived": { "type": "number" },
+        "upiReceived": { "type": "number" },
+        "creditSales": { "type": "number" },
+        "expectedCash": { "type": "number" },
+        "actualCash": { "type": "number" },
+        "difference": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "totalSales", "grossProfit", "totalExpenses", "cashReceived", "upiReceived", "creditSales", "expectedCash", "actualCash", "difference", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "ShopProfile" },
+      "description": "Shop profile owned by authenticated user"
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Inventory catalog items for the shop"
+    },
+    "/users/{userId}/sales/{saleId}": {
+      "schema": { "$ref": "Sale" },
+      "description": "Sales ledger entries"
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "Expense" },
+      "description": "Operating expense records"
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "Customer" },
+      "description": "Customers and udhaar balances"
+    },
+    "/users/{userId}/credit_payments/{paymentId}": {
+      "schema": { "$ref": "CreditPayment" },
+      "description": "Udhaar payment history"
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "BusinessAlert" },
+      "description": "Business Detective diagnostic alerts"
+    },
+    "/users/{userId}/daily_closings/{closingId}": {
+      "schema": { "$ref": "DailyClosing" },
+      "description": "Daily closing reconciliation snapshots"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "DukaanAI",
+  "description": "Voice-first AI business operating system for Indian shopkeepers supporting Telugu, Hindi, and English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
